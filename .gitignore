@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+data/*.db
+data/profile/*
+data/resumes/*
+logs/*
+screenshots/*
+browser-profile/
+playwright/.cache/

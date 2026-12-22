@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10141c">
+  <title>My AI Job Agent</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="My AI Job Agent home">
+        <span class="brand-mark">✳</span>
+        <span>My AI Agent<small>PRIVATE WORKSPACE</small></span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="assistant"><span>✦</span> My AI Assistant</button>
+        <button class="nav-link" data-view="profile"><span>◎</span> My Profile</button>
+        <button class="nav-link" data-view="resume"><span>▤</span> My Resume</button>
+        <button class="nav-link" data-view="bulk"><span>↗</span> Bulk Applications</button>
+        <button class="nav-link" data-view="history"><span>◷</span> Application History</button>
+        <button class="nav-link" data-view="settings"><span>⚙</span> Settings</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-note"><span class="status-dot"></span><span>Private · stored on this device</span></div>
+        <div class="profile-mini"><span class="avatar">ME</span><span id="sidebar-name">Loading profile…<small id="sidebar-email">Checking local database</small></span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
+        <div><span class="eyebrow">PERSONAL JOB SEARCH</span><h1 id="page-title">My AI Assistant</h1></div>
+        <div class="topbar-actions"><span class="mode-pill" id="mode-pill">Checking mode…</span><button class="icon-button" id="refresh-button" title="Refresh">↻</button></div>
+      </header>
+
+      <section class="view active" id="view-assistant">
+        <div class="welcome-card">
+          <div class="welcome-copy">
+            <span class="eyebrow">YOUR CAREER COPILOT</span>
+            <h2>Make your next move<br><span>with confidence.</span></h2>
+            <p>Share job listings to review, compare against your profile, and prepare applications for your approval.</p>
+            <div class="trust-line"><span>✓</span> Nothing is submitted without your explicit approval</div>
+          </div>
+          <div class="welcome-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="spark">✦</div><div class="art-card card-a">✧ <span>Thoughtful matches</span></div><div class="art-card card-b">✓ <span>You stay in control</span></div></div>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">GET STARTED</span><h2>Find your next opportunity</h2></div><span class="step-badge">01 / ADD JOBS</span></div>
+        <div class="compose-card">
+          <label for="job-urls">Paste job URLs <span>One URL per line · up to 100</span></label>
+          <textarea id="job-urls" rows="5" placeholder="https://careers.example.com/jobs/123&#10;https://company.example/jobs/456"></textarea>
+          <div class="compose-footer"><span>Duplicates are skipped. Each job is processed independently.</span><button class="button button-primary" id="process-button">Start processing <span>→</span></button></div>
+          <div class="feedback" id="bulk-feedback" role="status"></div>
+        </div>
+        <div class="section-heading compact"><div><span class="eyebrow">YOUR PIPELINE</span><h2>Active applications</h2></div><button class="text-button" data-navigate="history">View all →</button></div>
+        <div id="active-list" class="application-list"></div>
+        <div class="section-heading compact"><div><span class="eyebrow">ASK YOUR ASSISTANT</span><h2>Get help with an application answer</h2></div></div>
+        <div class="chat-panel">
+          <div class="chat-message assistant-message"><span class="chat-avatar">✦</span><p>I can draft a truthful answer from your saved profile. If a detail is missing, I’ll ask you rather than make it up.</p></div>
+          <form id="answer-form"><label class="sr-only" for="answer-question">Your application question</label><textarea id="answer-question" rows="2" placeholder="e.g. Tell me about your Python experience"></textarea><div class="chat-controls"><span>Answers are grounded in your profile</span><button class="button button-primary button-small" type="submit">Draft answer →</button></div></form>
+          <div id="answer-result" class="answer-result" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-profile">
+        <div class="section-heading"><div><span class="eyebrow">YOUR INFORMATION</span><h2>My Profile</h2><p>Only information you provide is used in application answers.</p></div></div>
+        <form id="profile-form" class="panel profile-form">
+          <div class="form-grid">
+            <label>Full name<input name="full_name" autocomplete="name"></label>
+            <label>Email<input name="email" type="email" autocomplete="email"></label>
+            <label>Phone<input name="phone" autocomplete="tel"></label>
+            <label>Location<input name="location" autocomplete="address-level2"></label>
+            <label>Education<input name="education" placeholder="Degree and field"></label>
+            <label>College<input name="college"></label>
+            <label>Graduation year<input name="graduation_year" type="number" min="1900" max="2200"></label>
+            <label>Years of relevant experience<input name="experience_years" type="number" min="0" max="80" step="0.5" placeholder="Optional, enter only a verified value"></label>
+            <label>Current employment status<input name="employment_status"></label>
+            <label>Notice period<input name="notice_period"></label>
+            <label>Expected salary<input name="expected_salary"></label>
+          </div>
+          <label>Skills <span>Comma-separated</span><input name="skills"></label>
+          <div class="form-grid">
+            <label>Programming languages<input name="programming_languages"></label>
+            <label>Frameworks<input name="frameworks"></label>
+            <label>Databases<input name="databases"></label>
+            <label>Certifications<input name="certifications"></label>
+          </div>
+          <label>Education entries <span>JSON list</span><textarea name="education_entries" rows="3"></textarea></label>
+          <label>Work experience <span>JSON list</span><textarea name="work_experience" rows="3"></textarea></label>
+          <label>Internship experience <span>JSON list, e.g. [{"role":"Intern","company":"..."}]</span><textarea name="internships" rows="3"></textarea></label>
+          <label>Projects <span>JSON list, e.g. [{"name":"Project","description":"..."}]</span><textarea name="projects" rows="3"></textarea></label>
+          <div class="form-actions"><div class="feedback" id="profile-feedback" role="status"></div><button class="button button-primary" type="submit">Save profile</button></div>
+        </form>
+      </section>
+
+      <section class="view" id="view-resume">
+        <div class="section-heading"><div><span class="eyebrow">YOUR DOCUMENTS</span><h2>My Resume</h2><p>Resume files remain on this device and are never sent to the frontend as a download.</p></div></div>
+        <div class="panel resume-panel"><div class="resume-icon">CV</div><div class="resume-info"><h3 id="resume-title">No resume uploaded</h3><p id="resume-description">Upload a PDF or DOCX. Review and edit extracted fields before saving the resume to your profile.</p><span id="resume-status" class="muted"></span></div><label class="button button-secondary file-button">Choose resume<input id="resume-upload" type="file" accept="application/pdf,.pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.docx" hidden></label></div>
+        <label class="resume-ai-choice"><input id="resume-use-ai" type="checkbox"> Use Groq for extraction (the extracted resume text will be sent to Groq)</label>
+        <div id="resume-review" class="panel resume-review" hidden>
+          <h3>Review extracted information</h3>
+          <p id="resume-review-missing" class="muted" aria-live="polite"></p>
+          <label for="resume-review-fields">Edit the structured fields below before saving</label>
+          <textarea id="resume-review-fields" rows="18" spellcheck="false" aria-label="Extracted profile fields as editable JSON"></textarea>
+          <div class="form-actions"><div class="feedback" id="resume-review-feedback" role="status"></div><div><button class="button button-secondary" id="resume-discard" type="button">Discard</button> <button class="button button-primary" id="resume-save-reviewed" type="button">Save reviewed resume</button></div></div>
+        </div>
+        <details class="resume-text-review"><summary>Review extracted resume text</summary><pre id="resume-text-preview">No resume text extracted yet.</pre></details>
+        <div class="privacy-callout"><strong>Privacy note</strong><p>Files and extracted profile data are stored locally. Groq receives resume text only when you select the explicit opt-in above. Unsupported or missing fields are left blank for you to review.</p></div>
+      </section>
+
+      <section class="view" id="view-bulk">
+        <div class="section-heading"><div><span class="eyebrow">ONE JOB AT A TIME</span><h2>Bulk applications</h2><p>Add as many public job listing URLs as you like. Tasks continue independently if a job page fails.</p></div></div>
+        <div class="compose-card">
+          <label for="bulk-urls">Job listing URLs <span>One per line</span></label>
+          <textarea id="bulk-urls" rows="8" placeholder="Paste up to 100 HTTP(S) job URLs, one per line"></textarea>
+          <div class="compose-footer"><span>Private/local links and embedded URL credentials are blocked.</span><button class="button button-primary" id="bulk-process-button">Queue jobs <span>→</span></button></div>
+          <div class="feedback" id="bulk-page-feedback" role="status"></div>
+        </div>
+        <div id="queue-summary" class="summary-strip"></div>
+      </section>
+
+      <section class="view" id="view-history">
+        <div class="section-heading"><div><span class="eyebrow">TRACK YOUR PROGRESS</span><h2>Application history</h2><p>See every job task, its match details, and any action needed.</p></div><select id="status-filter" aria-label="Filter by status"><option value="ALL">All applications</option><option value="PENDING">Pending</option><option value="ANALYZING">In progress</option><option value="WAITING_FOR_APPROVAL">Waiting for approval</option><option value="SUBMITTED">Submitted</option><option value="FAILED">Failed</option><option value="NEEDS_MANUAL_ACTION">Needs attention</option><option value="NOT_MATCHED">Not matched</option></select></div>
+        <div id="history-list" class="application-list"></div>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="section-heading"><div><span class="eyebrow">LOCAL CONFIGURATION</span><h2>Settings & privacy</h2><p>This app binds to localhost by default and has no public accounts.</p></div></div>
+        <div class="panel settings-panel"><div><h3>AI analysis mode</h3><p id="settings-mode">Loading configuration…</p><p class="muted">Set GROQ_API_KEY and GROQ_MODEL in your local .env file to enable AI analysis. The key is never sent to the browser.</p></div><span class="mode-pill" id="settings-mode-pill">—</span></div>
+        <div class="panel settings-panel"><div><h3>Persistent browser session</h3><p>Open the private Chrome profile to sign in manually. Never share this profile folder.</p></div><button class="button button-secondary" id="open-browser">Open browser</button></div>
+        <div class="privacy-callout"><strong>Automation safety</strong><p>CAPTCHA, OTP, login security, and unsupported fields are not bypassed. Eligibility, sensitive demographic, and assessment questions are left for you. Form preparation never clicks the final submit button.</p></div>
+      </section>
+
+      <footer class="footer"><span>Made for your personal job search</span><span>Local data · Human-approved applications</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/script.js" defer></script>
+</body>
+</html>
